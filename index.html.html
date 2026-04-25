@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Fleur HOA Reserve Fund Timeline</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --ink: #152238;
+      --muted: #64748b;
+      --line: #d8e2ef;
+      --accent: #2563eb;
+      --green: #0f766e;
+      --red: #dc2626;
+      --orange: #d97706;
+      --soft-blue: #eaf1ff;
+      --soft-green: #e8f7f3;
+      --soft-orange: #fff7ed;
+      --soft-red: #fff1f2;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      padding: 28px 24px 18px;
+      background: linear-gradient(135deg, #152238, #1d4ed8);
+      color: #fff;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 46px);
+      letter-spacing: -0.04em;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 1100px;
+      color: rgba(255,255,255,0.86);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1560px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card h2 {
+      margin: 0;
+      padding: 18px 18px 8px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      padding: 0 18px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .controls {
+      padding: 16px 18px 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .control-group {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfdff;
+    }
+
+    label {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    label span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 14px;
+      background: white;
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 160px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+
+    button {
+      border: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.18);
+    }
+
+    button.secondary {
+      background: #eef2ff;
+      color: #1e3a8a;
+      box-shadow: none;
+      border: 1px solid #c7d2fe;
+    }
+
+    button.danger {
+      background: #fee2e2;
+      color: #991b1b;
+      box-shadow: none;
+      border: 1px solid #fecaca;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .metric .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+    }
+
+    .metric.good .value { color: var(--green); }
+    .metric.bad .value { color: var(--red); }
+    .metric.warn .value { color: var(--orange); }
+
+    .chart-wrap {
+      padding: 12px 16px 20px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 4px 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .table-card {
+      margin-top: 20px;
+    }
+
+    .table-tools,
+    .small-tools {
+      display: grid;
+      grid-template-columns: 1fr 140px 140px;
+      gap: 10px;
+      padding: 0 18px 16px;
+    }
+
+    .small-tools {
+      grid-template-columns: 1fr 110px 110px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    tr.excluded td {
+      background: #f8fafc;
+      color: #8a97a8;
+    }
+
+    tr.negative td {
+      background: var(--soft-red);
+    }
+
+    .money {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .year-input {
+      min-width: 120px;
+      width: 120px;
+      max-width: 120px;
+      text-align: center;
+    }
+
+    .cost-input {
+      max-width: 130px;
+      text-align: right;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .tag.reserve { background: var(--soft-blue); color: #1e40af; }
+    .tag.small { background: var(--soft-green); color: #0f766e; }
+    .tag.assess { background: var(--soft-orange); color: #9a3412; }
+    .tag.excluded { background: #f1f5f9; color: #64748b; }
+
+    .timeline {
+      padding: 14px 18px 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .year-block {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .year-head {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .year-head strong {
+      font-size: 20px;
+    }
+
+    .bar {
+      height: 13px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #0f766e);
+      border-radius: 999px;
+    }
+
+    .year-items {
+      padding: 10px 14px 14px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .item-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid #edf2f7;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .item-line.excluded {
+      background: #f8fafc;
+      color: #8a97a8;
+    }
+
+    .item-title {
+      font-weight: 800;
+    }
+
+    .item-note {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .editable-area {
+      padding: 0 18px 18px;
+    }
+
+    .note-box {
+      margin: 14px 18px 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1100px) {
+      .grid { grid-template-columns: 1fr; }
+      .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .table-tools,
+      .small-tools { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      header { background: white; color: black; border-bottom: 2px solid #111827; }
+      header p { color: #334155; }
+      .grid { display: block; }
+      .controls-card,
+      .button-row,
+      .editable-area,
+      .table-tools,
+      .small-tools { display: none; }
+      .card,
+      .metric { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+      main { max-width: none; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Park Fleur HOA Reserve Fund Timeline</h1>
+    <p>Interactive reserve planning dashboard with 2026 base project costs, a 3% default inflation factor, checkboxes to remove projects from the calculation, project year controls through 2045, and a running reserve balance after annual projects are completed.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <aside class="card controls-card">
+        <h2>Reserve Inputs</h2>
+        <div class="sub">Use the sliders or type directly into the boxes. The dashboard updates immediately.</div>
+
+        <div class="controls">
+          <div class="control-group">
+            <label>Beginning Reserve <span id="beginningReserveLabel"></span></label>
+            <input id="beginningReserveRange" type="range" min="0" max="2000000" step="10000" />
+            <div class="two">
+              <input id="beginningReserveInput" type="number" min="0" step="1000" />
+              <input value="starting balance" disabled />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Annual Reserve Addition <span id="annualAdditionLabel"></span></label>
+            <input id="annualAdditionRange" type="range" min="0" max="500000" step="5000" />
+            <div class="two">
+              <input id="annualAdditionInput" type="number" min="0" step="1000" />
+              <input value="added yearly" disabled />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Annual Addition Growth <span id="additionGrowthLabel"></span></label>
+            <input id="additionGrowthRange" type="range" min="0" max="10" step="0.25" />
+            <div class="two">
+              <input id="additionGrowthInput" type="number" min="0" step="0.25" />
+              <input value="percent per year" disabled />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Project Cost Inflation <span id="inflationLabel"></span></label>
+            <input id="inflationRange" type="range" min="0" max="8" step="0.25" />
+            <div class="two">
+              <input id="inflationInput" type="number" min="0" step="0.25" />
+              <input value="default 3% per year" disabled />
+            </div>
+            <div class="item-note">Inflated cost is calculated from the 2026 base cost. A 2030 project uses four years of inflation.</div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button onclick="window.print()">Print Dashboard</button>
+          <button class="secondary" onclick="downloadCsv()">Download CSV</button>
+          <button class="secondary" onclick="copySummary()">Copy Summary</button>
+          <button class="danger" onclick="resetDefaults()">Reset</button>
+        </div>
+
+        <h2>Edit Project List</h2>
+        <div class="sub">Advanced: edit this JSON if you want to add or remove projects. The schedule is capped at 2045.</div>
+        <div class="editable-area">
+          <textarea id="projectEditor"></textarea>
+        </div>
+        <div class="button-row">
+          <button class="secondary" onclick="applyProjectEdits()">Apply Project Edits</button>
+        </div>
+        <div class="note-box" id="statusBox">Ready. Schedule is capped at 2045. Common Windows starts unchecked because it is marked Assessment of Owners.</div>
+      </aside>
+
+      <section>
+        <div class="summary" id="summary"></div>
+
+        <div class="card">
+          <h2>Reserve Balance Chart</h2>
+          <div class="sub">Bars show checked annual project spending. The line shows the ending reserve balance after that year’s addition and checked projects.</div>
+          <div class="chart-wrap">
+            <div class="legend">
+              <span class="legend-item"><span class="swatch" style="background:#2563eb"></span>Checked Project Spend</span>
+              <span class="legend-item"><span class="swatch" style="background:#0f766e"></span>Ending Reserve Balance</span>
+              <span class="legend-item"><span class="swatch" style="background:#dc2626"></span>Negative Reserve Warning</span>
+            </div>
+            <div id="chart"></div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h2>Project Controls</h2>
+          <div class="sub">Check or uncheck items to include them in the reserve calculation. Change the scheduled year to move a project. Project years are limited to 2026 through 2045.</div>
+          <div class="small-tools">
+            <input id="projectSearchInput" type="text" placeholder="Search projects" />
+            <button class="secondary" onclick="checkAllProjects()">Check All</button>
+            <button class="secondary" onclick="uncheckAllProjects()">Uncheck All</button>
+          </div>
+          <div style="overflow:auto; max-height: 560px;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="center">Use</th>
+                  <th>Year</th>
+                  <th>Component</th>
+                  <th class="money">2026 Base Cost</th>
+                  <th class="money">Inflated Cost</th>
+                  <th>Funding Type</th>
+                  <th>Comments</th>
+                </tr>
+              </thead>
+              <tbody id="projectControlsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <h2>Graphical Project Timeline</h2>
+          <div class="sub">Each year shows checked and unchecked scheduled projects, total checked inflated project cost, and relative annual reserve draw.</div>
+          <div id="timeline" class="timeline"></div>
+        </div>
+
+        <div class="card table-card">
+          <h2>Running Reserve Balance</h2>
+          <div class="sub">Running balance assumes the annual addition is deposited before that year’s checked project work is paid.</div>
+          <div class="table-tools">
+            <input id="searchInput" type="text" placeholder="Search component, comments, or notes" />
+            <input id="yearFilter" type="number" min="2026" max="2045" placeholder="Filter year" />
+            <button class="secondary" onclick="clearFilters()">Clear Filters</button>
+          </div>
+          <div style="overflow:auto; max-height: 700px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th>Component</th>
+                  <th class="money">2026 Base Cost</th>
+                  <th class="money">Inflated Cost</th>
+                  <th>Funding Type</th>
+                  <th>Comments</th>
+                  <th class="money">Annual Addition</th>
+                  <th class="money">Year Spend</th>
+                  <th class="money">Ending Balance</th>
+                </tr>
+              </thead>
+              <tbody id="resultsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const startYear = 2026;
+    const inflationBaseYear = 2026;
+    const maxCalculationYear = 2045;
+
+    const defaultProjects = [
+      { id: "windows", active: false, year: 2026, component: "Common Windows", baseCost: 323000, comments: "Replacing all aging common-area windows", notes: "Assessment of Owners" },
+      { id: "boilerb1", active: true, year: 2026, component: "Thermal Solutions – Heating Water Boiler (B 1)", baseCost: 60000, comments: "Mfg. Year 2002; Inspected 2023 → 2023 + 3 = 2026", notes: "Reserve/Finance" },
+      { id: "boilerb2", active: true, year: 2026, component: "Thermal Solutions – Heating Water Boiler (B 2)", baseCost: 60000, comments: "Same as above → 2026", notes: "Reserve/Finance" },
+      { id: "boilerb3", active: true, year: 2026, component: "Thermal Solutions – Heating Water Boiler (B 3)", baseCost: 60000, comments: "Same as above → 2026", notes: "Reserve/Finance" },
+      { id: "boilerb4", active: true, year: 2026, component: "Thermal Solutions – Heating Water Boiler (B 4)", baseCost: 60000, comments: "Same as above → 2026", notes: "Reserve/Finance" },
+      { id: "garageco", active: true, year: 2027, component: "Garage Ventilation/CO Monitoring", baseCost: 25165, comments: "Ensuring compliance with safety regulations", notes: "Reserve/Finance" },
+      { id: "boiler1", active: true, year: 2027, component: "A.O. Smith – Dom. Water: Boiler #1", baseCost: 25000, comments: "Mfg. Year 2009; Inspected 2022 → 2022 + 5 = 2027", notes: "Reserve/Finance" },
+      { id: "poolpump", active: true, year: 2028, component: "Pool Pump and Heater", baseCost: 13500, comments: "Routine replacement", notes: "Reserve/Finance" },
+      { id: "elevcab", active: true, year: 2029, component: "Elevator Cab Refurbishment", baseCost: 30000, comments: "Interior aesthetic improvements", notes: "Reserve/Finance" },
+      { id: "irrigation", active: true, year: 2029, component: "Irrigation System", baseCost: 25000, comments: "Upgrading for water efficiency", notes: "Small Projects" },
+      { id: "chiller", active: true, year: 2029, component: "Trane – Air Cooled Chiller (Series R)", baseCost: 300000, comments: "Mfg. Year 2006; Inspected 2022 → 2022 + 7 = 2029", notes: "Reserve/Finance" },
+      { id: "tank1", active: true, year: 2030, component: "A.O. Smith – Dom. Water: Water Storage Tank (1st instance)", baseCost: 10000, comments: "Mfg. Year 1995; Unit Age 29 (base year 2024) → 2024 + 1 = 2025", notes: "Small Projects" },
+      { id: "tank2", active: true, year: 2030, component: "A.O. Smith – Dom. Water: Water Storage Tank (2nd instance)", baseCost: 10000, comments: "Same as above → Replacement Year 2025", notes: "Small Projects" },
+      { id: "elevmod", active: true, year: 2030, component: "Elevator Modernization", baseCost: 210000, comments: "Full mechanical upgrade", notes: "Reserve/Finance" },
+      { id: "roof", active: true, year: 2031, component: "Roof System", baseCost: 286000, comments: "Complete roof replacement", notes: "Reserve/Finance" },
+      { id: "pvi2", active: true, year: 2034, component: "PVI – Dom. Water: Boiler #2", baseCost: 45000, comments: "Mfg. Year 2016; Inspected 2022 → 2022 + 12 = 2034", notes: "Reserve/Finance" },
+      { id: "chwp1", active: true, year: 2034, component: "Bell & Gossett – Chilled Water Pump (CHWP 1)", baseCost: 5000, comments: "Mfg. Year 2006; Inspected 2022 → 2022 + 12 = 2034", notes: "Small Projects" },
+      { id: "chwp2", active: true, year: 2034, component: "Bell & Gossett – Chilled Water Pump (CHWP 2)", baseCost: 5000, comments: "Same as above → 2034", notes: "Small Projects" },
+      { id: "parking", active: true, year: 2040, component: "Parking Lot Repair", baseCost: 100000, comments: "General maintenance and resurfacing", notes: "Reserve/Finance" },
+      { id: "firepanel", active: true, year: 2042, component: "Fire Panel – Building", baseCost: 9000, comments: "Fire safety upgrade", notes: "Small Projects" },
+      { id: "humidifier1", active: true, year: 2042, component: "DriSteem – Humidifier (H 1)", baseCost: 76000, comments: "Mfg. Year 2023; Inspected 2023 → 2023 + 19 = 2042", notes: "Reserve/Finance" },
+      { id: "humidifier2", active: true, year: 2042, component: "DriSteem – Humidifier (H 2)", baseCost: 76000, comments: "Same as above → 2042", notes: "Reserve/Finance" },
+      { id: "humidifier3", active: true, year: 2042, component: "DriSteem – Humidifier (H 3)", baseCost: 76000, comments: "Same as above → 2042", notes: "Reserve/Finance" }
+    ];
+
+    let projects = JSON.parse(JSON.stringify(defaultProjects));
+
+    const defaults = {
+      beginningReserve: 500000,
+      annualAddition: 200000,
+      additionGrowth: 0,
+      inflation: 3
+    };
+
+    let state = { ...defaults };
+
+    const ids = ["beginningReserve", "annualAddition", "additionGrowth", "inflation"];
+
+    function money(value) {
+      const rounded = Math.round(Number(value) || 0);
+      return rounded.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+    }
+
+    function percent(value) {
+      return `${Number(value).toFixed(2).replace(/\.00$/, "")}%`;
+    }
+
+    function normalizeNote(note) {
+      if (!note) return "";
+      return String(note).toLowerCase().replace("reverse", "reserve");
+    }
+
+    function baseCost(project) {
+      return Number(project.baseCost || project.cost || 0);
+    }
+
+    function inflatedCost(project) {
+      const yearsOut = Math.max(0, Number(project.year) - inflationBaseYear);
+      return baseCost(project) * Math.pow(1 + state.inflation / 100, yearsOut);
+    }
+
+    function annualAdditionForYear(year) {
+      const yearsOut = Math.max(0, year - startYear);
+      return state.annualAddition * Math.pow(1 + state.additionGrowth / 100, yearsOut);
+    }
+
+    function safeYear(value) {
+      return Math.min(maxCalculationYear, Math.max(startYear, Number(value || startYear)));
+    }
+
+    function activeProjectsForYear(year) {
+      return projects
+        .filter(p => Number(p.year) === year && Number(p.year) <= maxCalculationYear)
+        .sort((a, b) => a.component.localeCompare(b.component));
+    }
+
+    function calculate() {
+      let balance = Number(state.beginningReserve) || 0;
+      const rows = [];
+      const annual = [];
+
+      for (let year = startYear; year <= maxCalculationYear; year++) {
+        const addition = annualAdditionForYear(year);
+        balance += addition;
+
+        const allYearProjects = activeProjectsForYear(year);
+        const checkedProjects = allYearProjects.filter(p => p.active);
+        const spend = checkedProjects.reduce((sum, p) => sum + inflatedCost(p), 0);
+        const allShownSpend = allYearProjects.reduce((sum, p) => sum + inflatedCost(p), 0);
+
+        balance -= spend;
+
+        annual.push({
+          year,
+          addition,
+          spend,
+          allShownSpend,
+          endingBalance: balance,
+          projectCount: checkedProjects.length,
+          allProjectCount: allYearProjects.length
+        });
+
+        if (allYearProjects.length) {
+          allYearProjects.forEach((p, index) => {
+            rows.push({
+              ...p,
+              baseCostDisplay: baseCost(p),
+              adjustedCost: inflatedCost(p),
+              reserveDraw: p.active ? inflatedCost(p) : 0,
+              annualAddition: index === 0 ? addition : null,
+              yearSpend: index === 0 ? spend : null,
+              endingBalance: index === 0 ? balance : null
+            });
+          });
+        } else {
+          rows.push({
+            year,
+            component: "No scheduled project",
+            baseCostDisplay: 0,
+            adjustedCost: 0,
+            reserveDraw: 0,
+            comments: "Annual reserve addition only",
+            notes: "Reserve Funding",
+            active: false,
+            annualAddition: addition,
+            yearSpend: 0,
+            endingBalance: balance,
+            spacer: true
+          });
+        }
+      }
+
+      return { rows, annual };
+    }
+
+    function updateLabels() {
+      document.getElementById("beginningReserveLabel").textContent = money(state.beginningReserve);
+      document.getElementById("annualAdditionLabel").textContent = money(state.annualAddition);
+      document.getElementById("additionGrowthLabel").textContent = percent(state.additionGrowth);
+      document.getElementById("inflationLabel").textContent = percent(state.inflation);
+    }
+
+    function bindInputs() {
+      ids.forEach(id => {
+        const range = document.getElementById(`${id}Range`);
+        const input = document.getElementById(`${id}Input`);
+        range.value = state[id];
+        input.value = state[id];
+
+        range.addEventListener("input", () => {
+          state[id] = Number(range.value);
+          input.value = state[id];
+          render();
+        });
+
+        input.addEventListener("input", () => {
+          state[id] = Number(input.value || 0);
+          range.value = state[id];
+          render();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderTable);
+      document.getElementById("yearFilter").addEventListener("input", renderTable);
+      document.getElementById("projectSearchInput").addEventListener("input", renderProjectControls);
+      document.getElementById("projectEditor").value = JSON.stringify(projects, null, 2);
+    }
+
+    function renderSummary(data) {
+      const totalSpend = data.annual.reduce((sum, y) => sum + y.spend, 0);
+      const totalAdditions = data.annual.reduce((sum, y) => sum + y.addition, 0);
+      const minBalance = Math.min(...data.annual.map(y => y.endingBalance));
+      const finalBalance = data.annual[data.annual.length - 1].endingBalance;
+      const firstNegative = data.annual.find(y => y.endingBalance < 0);
+
+      const metrics = [
+        { label: "Final Reserve Balance", value: money(finalBalance), cls: finalBalance < 0 ? "bad" : "good" },
+        { label: "Lowest Year End Balance", value: money(minBalance), cls: minBalance < 0 ? "bad" : "warn" },
+        { label: "Checked Project Spend", value: money(totalSpend), cls: "warn" },
+        { label: "Total Additions", value: money(totalAdditions), cls: "good" }
+      ];
+
+      if (firstNegative) {
+        metrics[3] = { label: "First Negative Year", value: firstNegative.year, cls: "bad" };
+      }
+
+      document.getElementById("summary").innerHTML = metrics.map(m => `
+        <div class="metric ${m.cls}">
+          <div class="label">${m.label}</div>
+          <div class="value">${m.value}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderChart(data) {
+      const annual = data.annual;
+      const width = 980;
+      const height = 420;
+      const pad = { top: 26, right: 34, bottom: 60, left: 86 };
+      const innerW = width - pad.left - pad.right;
+      const innerH = height - pad.top - pad.bottom;
+      const maxSpend = Math.max(1, ...annual.map(d => d.spend));
+      const minBal = Math.min(0, ...annual.map(d => d.endingBalance));
+      const maxBal = Math.max(1, ...annual.map(d => d.endingBalance), maxSpend);
+      const yMin = Math.min(minBal, 0);
+      const yMax = maxBal * 1.08;
+      const xStep = innerW / Math.max(1, annual.length - 1);
+      const barW = Math.max(6, Math.min(22, innerW / annual.length * 0.55));
+      const y = val => pad.top + (yMax - val) / (yMax - yMin) * innerH;
+      const x = i => pad.left + i * xStep;
+      const zeroY = y(0);
+      const points = annual.map((d, i) => `${x(i)},${y(d.endingBalance)}`).join(" ");
+      let tickLines = "";
+
+      for (let i = 0; i <= 5; i++) {
+        const val = yMin + (yMax - yMin) * (i / 5);
+        const yy = y(val);
+        tickLines += `<line x1="${pad.left}" x2="${width - pad.right}" y1="${yy}" y2="${yy}" stroke="#e2e8f0" />`;
+        tickLines += `<text x="${pad.left - 12}" y="${yy + 4}" text-anchor="end" font-size="12" fill="#64748b">${money(val)}</text>`;
+      }
+
+      const bars = annual.map((d, i) => {
+        const h = Math.max(0, zeroY - y(d.spend));
+        return `<rect x="${x(i) - barW / 2}" y="${zeroY - h}" width="${barW}" height="${h}" rx="5" fill="#2563eb" opacity="0.82">
+          <title>${d.year}: checked project spend ${money(d.spend)}, ending balance ${money(d.endingBalance)}</title>
+        </rect>`;
+      }).join("");
+
+      const dots = annual.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.endingBalance)}" r="${d.endingBalance < 0 ? 5 : 4}" fill="${d.endingBalance < 0 ? '#dc2626' : '#0f766e'}">
+        <title>${d.year}: ending balance ${money(d.endingBalance)}</title>
+      </circle>`).join("");
+
+      const xLabels = annual.map((d, i) => {
+        const show = annual.length <= 22 || i % 2 === 0 || d.allProjectCount > 0;
+        return show ? `<text x="${x(i)}" y="${height - 24}" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-45 ${x(i)} ${height - 24})">${d.year}</text>` : "";
+      }).join("");
+
+      document.getElementById("chart").innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Reserve fund chart">
+          <rect x="0" y="0" width="${width}" height="${height}" fill="white" />
+          ${tickLines}
+          <line x1="${pad.left}" x2="${width - pad.right}" y1="${zeroY}" y2="${zeroY}" stroke="#94a3b8" stroke-width="1.5" />
+          ${bars}
+          <polyline points="${points}" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${xLabels}
+          <text x="${pad.left}" y="18" font-size="13" fill="#475569" font-weight="700">Dollar Amount</text>
+        </svg>
+      `;
+    }
+
+    function renderTimeline(data) {
+      const annualWithProjects = data.annual.filter(y => y.allProjectCount > 0);
+      const maxSpend = Math.max(1, ...annualWithProjects.map(y => y.spend));
+      const html = annualWithProjects.map(yearData => {
+        const yearProjects = activeProjectsForYear(yearData.year);
+        const pct = Math.max(2, yearData.spend / maxSpend * 100);
+        return `
+          <div class="year-block">
+            <div class="year-head">
+              <strong>${yearData.year}</strong>
+              <div class="bar"><div style="width:${pct}%"></div></div>
+              <div class="money"><strong>${money(yearData.spend)}</strong></div>
+            </div>
+            <div class="year-items">
+              ${yearProjects.map(p => `
+                <div class="item-line ${p.active ? "" : "excluded"}">
+                  <div>
+                    <div class="item-title">${escapeHtml(p.component)}</div>
+                    <div class="item-note">${escapeHtml(p.comments || "")}</div>
+                    <div class="pill-row">
+                      ${tagHtml(p.notes)}
+                      ${p.active ? "" : "<span class='tag excluded'>Unchecked</span>"}
+                    </div>
+                  </div>
+                  <div class="money">
+                    <div><strong>${money(inflatedCost(p))}</strong></div>
+                    <div class="item-note">Base ${money(baseCost(p))}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("timeline").innerHTML = html;
+    }
+
+    function renderProjectControls() {
+      const q = document.getElementById("projectSearchInput").value.trim().toLowerCase();
+      const filtered = projects
+        .filter(p => Number(p.year) <= maxCalculationYear)
+        .filter(p => !q || `${p.year} ${p.component} ${p.comments} ${p.notes}`.toLowerCase().includes(q))
+        .sort((a, b) => Number(a.year) - Number(b.year) || a.component.localeCompare(b.component));
+
+      document.getElementById("projectControlsBody").innerHTML = filtered.map(p => `
+        <tr class="${p.active ? "" : "excluded"}">
+          <td class="center"><input type="checkbox" ${p.active ? "checked" : ""} onchange="toggleProject('${p.id}', this.checked)" /></td>
+          <td><input class="year-input" type="number" min="2026" max="2045" value="${p.year}" onchange="changeProjectYear('${p.id}', this.value)" /></td>
+          <td><strong>${escapeHtml(p.component)}</strong></td>
+          <td class="money"><input class="cost-input" type="number" min="0" step="1000" value="${baseCost(p)}" onchange="changeProjectCost('${p.id}', this.value)" /></td>
+          <td class="money"><strong>${money(inflatedCost(p))}</strong></td>
+          <td>${tagHtml(p.notes)}</td>
+          <td>${escapeHtml(p.comments || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTable() {
+      const data = calculate();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const yf = document.getElementById("yearFilter").value.trim();
+
+      const rows = data.rows.filter(r => {
+        const matchesSearch = !q || `${r.component} ${r.comments} ${r.notes}`.toLowerCase().includes(q);
+        const matchesYear = !yf || Number(r.year) === Number(yf);
+        return matchesSearch && matchesYear;
+      });
+
+      document.getElementById("resultsBody").innerHTML = rows.map(r => {
+        const negative = r.endingBalance !== null && r.endingBalance < 0;
+        const excluded = r.active ? "" : "<div class='item-note'>Unchecked and excluded from reserve spend.</div>";
+        return `
+          <tr class="${negative ? "negative" : ""} ${r.active ? "" : "excluded"}">
+            <td><strong>${r.year}</strong></td>
+            <td>${escapeHtml(r.component)}${r.spacer ? "" : excluded}</td>
+            <td class="money">${r.spacer ? "" : money(r.baseCostDisplay || 0)}</td>
+            <td class="money">${r.spacer ? "" : money(r.adjustedCost || 0)}</td>
+            <td>${tagHtml(r.notes)}</td>
+            <td>${escapeHtml(r.comments || "")}</td>
+            <td class="money">${r.annualAddition === null ? "" : money(r.annualAddition)}</td>
+            <td class="money">${r.yearSpend === null ? "" : money(r.yearSpend)}</td>
+            <td class="money"><strong>${r.endingBalance === null ? "" : money(r.endingBalance)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function tagHtml(note) {
+      const n = normalizeNote(note);
+      let cls = "";
+      if (n.includes("reserve")) cls = "reserve";
+      if (n.includes("small")) cls = "small";
+      if (n.includes("assessment")) cls = "assess";
+      return `<span class="tag ${cls}">${escapeHtml(note || "")}</span>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function toggleProject(id, checked) {
+      const project = projects.find(p => p.id === id);
+      if (project) project.active = checked;
+      syncEditor();
+      render();
+    }
+
+    function changeProjectYear(id, value) {
+      const project = projects.find(p => p.id === id);
+      if (project) project.year = safeYear(value);
+      syncEditor();
+      render();
+    }
+
+    function changeProjectCost(id, value) {
+      const project = projects.find(p => p.id === id);
+      if (project) project.baseCost = Number(value || 0);
+      syncEditor();
+      render();
+    }
+
+    function checkAllProjects() {
+      projects.forEach(p => p.active = true);
+      syncEditor();
+      render();
+      setStatus("All projects are now checked into the reserve calculation.");
+    }
+
+    function uncheckAllProjects() {
+      projects.forEach(p => p.active = false);
+      syncEditor();
+      render();
+      setStatus("All projects are now unchecked from the reserve calculation.");
+    }
+
+    function clearFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("yearFilter").value = "";
+      renderTable();
+    }
+
+    function resetDefaults() {
+      state = { ...defaults };
+      projects = JSON.parse(JSON.stringify(defaultProjects));
+      ids.forEach(id => {
+        document.getElementById(`${id}Range`).value = state[id];
+        document.getElementById(`${id}Input`).value = state[id];
+      });
+      syncEditor();
+      render();
+      setStatus("Reset to the current Park Fleur reserve schedule through 2045.");
+    }
+
+    function setStatus(message, isError = false) {
+      const box = document.getElementById("statusBox");
+      box.textContent = message;
+      box.style.background = isError ? "#fee2e2" : "#fff7ed";
+      box.style.borderColor = isError ? "#fecaca" : "#fed7aa";
+      box.style.color = isError ? "#991b1b" : "#7c2d12";
+    }
+
+    function applyProjectEdits() {
+      try {
+        const parsed = JSON.parse(document.getElementById("projectEditor").value);
+        if (!Array.isArray(parsed)) throw new Error("Project list must be an array.");
+
+        const cleaned = parsed
+          .filter(p => Number(p.year) <= maxCalculationYear)
+          .map((p, i) => {
+            if (!p.id) p.id = `custom${i + 1}`;
+            if (!p.year || !p.component) throw new Error(`Project ${i + 1} needs at least a year and component.`);
+            return {
+              id: String(p.id),
+              active: Boolean(p.active),
+              year: safeYear(p.year),
+              component: String(p.component),
+              baseCost: Number(p.baseCost || p.cost || 0),
+              comments: String(p.comments || ""),
+              notes: String(p.notes || "")
+            };
+          });
+
+        projects = cleaned;
+        syncEditor();
+        setStatus("Project edits applied. Items past 2045 were removed.");
+        render();
+      } catch (err) {
+        setStatus(`Could not apply project edits: ${err.message}`, true);
+      }
+    }
+
+    function syncEditor() {
+      document.getElementById("projectEditor").value = JSON.stringify(projects, null, 2);
+    }
+
+    function downloadCsv() {
+      const data = calculate();
+      const headers = ["Year", "Component", "Included", "2026 Base Cost", "Inflated Cost", "Funding Type", "Comments", "Annual Addition", "Year Spend", "Ending Balance"];
+      const lines = [headers.join(",")];
+
+      data.rows.forEach(r => {
+        const row = [
+          r.year,
+          r.component,
+          r.spacer ? "" : (r.active ? "Yes" : "No"),
+          r.spacer ? "" : Math.round(r.baseCostDisplay || 0),
+          r.spacer ? "" : Math.round(r.adjustedCost || 0),
+          r.notes || "",
+          r.comments || "",
+          r.annualAddition === null ? "" : Math.round(r.annualAddition),
+          r.yearSpend === null ? "" : Math.round(r.yearSpend),
+          r.endingBalance === null ? "" : Math.round(r.endingBalance)
+        ].map(v => `"${String(v).replaceAll('"', '""')}"`);
+        lines.push(row.join(","));
+      });
+
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "park_fleur_reserve_timeline_2045.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copySummary() {
+      const data = calculate();
+      const totalSpend = data.annual.reduce((sum, y) => sum + y.spend, 0);
+      const finalBalance = data.annual[data.annual.length - 1].endingBalance;
+      const minBalance = Math.min(...data.annual.map(y => y.endingBalance));
+      const firstNegative = data.annual.find(y => y.endingBalance < 0);
+      const text = `Park Fleur HOA Reserve Fund Summary
+Beginning reserve: ${money(state.beginningReserve)}
+Annual reserve addition: ${money(state.annualAddition)}
+Annual addition growth: ${percent(state.additionGrowth)}
+Project inflation: ${percent(state.inflation)}
+Checked project spend through 2045: ${money(totalSpend)}
+Final reserve balance in 2045: ${money(finalBalance)}
+Lowest year end balance: ${money(minBalance)}
+First negative year: ${firstNegative ? firstNegative.year : "None"}`;
+      navigator.clipboard.writeText(text).then(() => setStatus("Summary copied to clipboard."));
+    }
+
+    function render() {
+      updateLabels();
+      const data = calculate();
+      renderSummary(data);
+      renderChart(data);
+      renderProjectControls();
+      renderTimeline(data);
+      renderTable();
+    }
+
+    bindInputs();
+    render();
+  </script>
+</body>
+</html>
